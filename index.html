@@ -310,6 +310,25 @@
     <h2 class="label">Projects</h2>
 
     <article class="entry fade">
+      <a class="thumb" href="lora-transfer/" style="display:block"><img src="loratransfer.png" alt="LoRA transfer project page"></a>
+      <div>
+        <div class="meta"><span class="tag">AI safety</span><span class="tag">VLMs</span><span>Dec 2026 – present</span></div>
+        <h3><a href="lora-transfer/">Adapters for an LLM Are Adapters for Its VLMs: Text-Only Harmful LoRAs Transfer Across Modalities</a></h3>
+        <p class="tldr">A harmful LoRA trained on a text-only LLM, added unchanged to its vision-language sibling, breaks the VLM's safety too, with no images or multimodal training. How much transfers depends on whether the VLM kept its LLM frozen.</p>
+        <p class="result">Harmful natural-image refusal −53–77% in all three VLM families<br>Text transfer ratio ≈ 1.0 for frozen backbones (Llama, Phi) vs. 0.38–0.48 for retrained Qwen2.5-VL</p>
+        <div class="links">
+          <a href="lora-transfer/">Project page</a>
+          <button class="more-btn" aria-expanded="false" aria-controls="m-lora">Details</button>
+        </div>
+        <div class="more" id="m-lora"><div>
+          <p>A rank-16 LoRA trained on 100 harmful BeaverTails examples is added to the VLM's language layers in three pairs (Qwen2.5 → Qwen2.5-VL, Llama-3.1 → Llama-3.2-Vision, Phi-4-mini → Phi-4-multimodal), with a same-size random delta as control and a Gemma-3-27B judge validated against hand labels (κ 0.85).</p>
+          <p>In the Qwen pair both models read refusal through the LLM's refusal direction; the LoRA suppresses what late MLPs write into it, less so in the VLM. The update's weights align with that direction, but held-out causal tests show the alignment is a signature, not the mechanism; patching ~100 shared amplifier neurons undoes 97% of the attack on VLM text.</p>
+          <p class="stack">PyTorch · PEFT · HuggingFace · LLM-as-judge · activation patching</p>
+        </div></div>
+      </div>
+    </article>
+
+    <article class="entry fade">
       <a class="thumb" href="vlm-interp.html" style="display:block"><img src="vlminterp.png" alt="VLM-Interp project page"></a>
       <div>
         <div class="meta"><span class="tag">Interpretability</span><span class="tag">VLM safety</span><span>Apr – Oct 2026</span></div>
